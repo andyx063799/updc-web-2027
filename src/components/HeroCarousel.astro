@@ -1,0 +1,220 @@
+---
+// Array de imágenes y textos institucionales para el carrusel
+const slides = [
+    {
+        image: "/assets/images/image_1.jpg",
+        title: "Innovación, Ciencia y Tecnología al Servicio de la Sociedad",
+        subtitle: "Formando ingenieros y profesionales altamente competitivos en Tabasco."
+    },
+    {
+        image: "/assets/images/image_2.jpg",
+        title: "Nueva Convocatoria de Admisión Abierta",
+        subtitle: "Inicia tu proceso de registro para el Cuatrimestre Enero - Abril 2027."
+    },
+    {
+        image: "/assets/images/image_3.jpg",
+        title: "Infraestructura Moderna y Educación de Calidad",
+        subtitle: "Espacios diseñados para potenciar tu desarrollo académico y profesional."
+    }
+];
+---
+
+<section 
+    id="hero-section" 
+    class="relative w-full min-h-[520px] h-[86vh] sm:h-[620px] max-h-[760px] overflow-hidden bg-slate-900 select-none"
+    aria-roledescription="carrusel"
+    aria-label="Destacados de la Universidad Politécnica del Centro"
+>
+    <!-- Contenedor del Carrusel -->
+    <div id="hero-carousel" class="absolute inset-0 w-full h-full cursor-grab active:cursor-grabbing">
+        {slides.map((slide, index) => (
+            <div 
+                class={`carousel-slide absolute inset-0 w-full h-full transition-opacity duration-1000 ease-in-out ${
+                    index === 0 ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
+                }`}
+                data-index={index}
+                aria-hidden={index === 0 ? "false" : "true"}
+            >
+                <!-- Imagen de fondo con zoom sutil -->
+                <img 
+                    src={slide.image} 
+                    alt={slide.title} 
+                    class="w-full h-full object-cover object-center scale-105 animate-subtle-zoom" 
+                    loading={index === 0 ? "eager" : "lazy"}
+                />
+                
+                <!-- Overlay degradado dual: vertical en móvil para asegurar legibilidad, horizontal en escritorio -->
+                <div class="absolute inset-0 bg-gradient-to-t sm:bg-gradient-to-r from-black/95 via-black/75 to-black/30 sm:to-transparent"></div>
+                
+                <!-- Contenido del Slide -->
+                <div class="absolute inset-0 max-w-7xl mx-auto px-5 sm:px-8 flex flex-col justify-end sm:justify-center items-start text-white pb-16 sm:pb-24 pt-12 sm:pt-0">
+                    <span class="inline-block bg-upc-primary text-white text-[11px] sm:text-xs font-bold px-3 py-1 rounded-md uppercase tracking-wider mb-3 sm:mb-4 shadow-md">
+                        Universidad Politécnica del Centro
+                    </span>
+                    
+                    <h1 class="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold max-w-3xl leading-[1.18] sm:leading-tight mb-3 sm:mb-4 tracking-tight text-balance">
+                        {slide.title}
+                    </h1>
+                    
+                    <p class="text-sm sm:text-base md:text-lg text-slate-200/95 max-w-xl mb-6 sm:mb-8 font-normal leading-relaxed line-clamp-3 sm:line-clamp-none">
+                        {slide.subtitle}
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">
+                        <a 
+                            href="#admision" 
+                            class="w-full sm:w-auto text-center justify-center bg-upc-primary hover:bg-upc-dark text-white font-bold px-6 py-3.5 rounded-xl shadow-lg transition-all active:scale-95 text-sm sm:text-base"
+                        >
+                            Proceso de Admisión 2027
+                        </a>
+                        <a 
+                            href="/carreras" 
+                            class="w-full sm:w-auto text-center justify-center bg-white/15 hover:bg-white/25 backdrop-blur-md text-white font-semibold px-6 py-3.5 rounded-xl border border-white/25 transition-all active:scale-95 text-sm sm:text-base"
+                        >
+                            Ver Oferta Educativa
+                        </a>
+                    </div>
+                </div>
+            </div>
+        ))}
+    </div>
+
+    <!-- Controles de navegación del carrusel (Puntos indicadores centrados en móvil para evitar colisiones) -->
+    <div 
+        class="absolute bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 sm:left-auto sm:right-8 sm:translate-x-0 z-30 flex items-center gap-2.5 p-1.5 rounded-full bg-black/20 sm:bg-transparent backdrop-blur-xs sm:backdrop-blur-none"
+        role="tablist"
+        aria-label="Diapositivas del carrusel"
+    >
+        {slides.map((_, index) => (
+            <button 
+                class={`carousel-dot h-2.5 rounded-full transition-all duration-300 ${
+                    index === 0 ? 'bg-white w-7' : 'bg-white/50 w-2.5 hover:bg-white/80'
+                }`}
+                data-index={index}
+                aria-label={`Ir al slide ${index + 1}`}
+                role="tab"
+                aria-selected={index === 0 ? "true" : "false"}
+            ></button>
+        ))}
+    </div>
+</section>
+
+<style>
+    @keyframes subtleZoom {
+        0% { transform: scale(1); }
+        100% { transform: scale(1.05); }
+    }
+    .animate-subtle-zoom {
+        animation: subtleZoom 9s infinite alternate ease-in-out;
+    }
+</style>
+
+<script>
+    function setupHeroCarousel() {
+        const carousel = document.getElementById('hero-carousel');
+        const slides = document.querySelectorAll('.carousel-slide');
+        const dots = document.querySelectorAll('.carousel-dot');
+        if (!carousel || slides.length === 0) return;
+
+        let currentIndex = 0;
+        const totalSlides = slides.length;
+        let intervalId: any = null;
+
+        function showSlide(index: number) {
+            slides.forEach((slide, i) => {
+                if (i === index) {
+                    slide.classList.remove('opacity-0', 'z-0', 'pointer-events-none');
+                    slide.classList.add('opacity-100', 'z-10');
+                    slide.setAttribute('aria-hidden', 'false');
+                } else {
+                    slide.classList.remove('opacity-100', 'z-10');
+                    slide.classList.add('opacity-0', 'z-0', 'pointer-events-none');
+                    slide.setAttribute('aria-hidden', 'true');
+                }
+            });
+
+            dots.forEach((dot, i) => {
+                if (i === index) {
+                    dot.classList.remove('bg-white/50', 'w-2.5');
+                    dot.classList.add('bg-white', 'w-7');
+                    dot.setAttribute('aria-selected', 'true');
+                } else {
+                    dot.classList.remove('bg-white', 'w-7');
+                    dot.classList.add('bg-white/50', 'w-2.5');
+                    dot.setAttribute('aria-selected', 'false');
+                }
+            });
+            currentIndex = index;
+        }
+
+        function nextSlide() {
+            showSlide((currentIndex + 1) % totalSlides);
+        }
+
+        function prevSlide() {
+            showSlide((currentIndex - 1 + totalSlides) % totalSlides);
+        }
+
+        function startTimer() {
+            stopTimer();
+            intervalId = setInterval(nextSlide, 6500);
+        }
+
+        function stopTimer() {
+            if (intervalId) {
+                clearInterval(intervalId);
+                intervalId = null;
+            }
+        }
+
+        startTimer();
+
+        // Control por clics en los puntos indicadores
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                showSlide(index);
+                startTimer();
+            });
+        });
+
+        // Soporte gestual para deslizamiento táctil (Swipe) en teléfonos
+        let touchStartX = 0;
+        let touchEndX = 0;
+        let touchStartY = 0;
+        let touchEndY = 0;
+
+        carousel.addEventListener('touchstart', (e: TouchEvent) => {
+            touchStartX = e.changedTouches[0].screenX;
+            touchStartY = e.changedTouches[0].screenY;
+            stopTimer();
+        }, { passive: true });
+
+        carousel.addEventListener('touchend', (e: TouchEvent) => {
+            touchEndX = e.changedTouches[0].screenX;
+            touchEndY = e.changedTouches[0].screenY;
+            
+            const diffX = touchEndX - touchStartX;
+            const diffY = touchEndY - touchStartY;
+
+            // Comprobar que sea un gesto predominantemente horizontal (evitar interferir con scroll vertical)
+            if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 45) {
+                if (diffX < 0) {
+                    nextSlide(); // Deslizar hacia la izquierda -> siguiente
+                } else {
+                    prevSlide(); // Deslizar hacia la derecha -> anterior
+                }
+            }
+            startTimer();
+        }, { passive: true });
+
+        // Pausar rotación automática al pasar el cursor (en escritorio)
+        carousel.addEventListener('mouseenter', stopTimer);
+        carousel.addEventListener('mouseleave', startTimer);
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', setupHeroCarousel);
+    } else {
+        setupHeroCarousel();
+    }
+</script>

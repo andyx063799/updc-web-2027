@@ -1,0 +1,73 @@
+{
+  "name": "Universidad Politécnica del Centro",
+  "short_name": "UPC",
+  "description": "Portal oficial de la Universidad Politécnica del Centro. Acceso rápido a SIUPC, Moodle, Oferta Educativa y Calendario Escolar.",
+  "lang": "es-MX",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f8fafc",
+  "theme_color": "#500A13",
+  "icons": [
+    {
+      "src": "/assets/icons/pwa/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icons/pwa/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icons/pwa/icon-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Calendario Escolar",
+      "short_name": "Calendario",
+      "description": "Consultar fechas clave del ciclo escolar",
+      "url": "/calendario",
+      "icons": [
+        {
+          "src": "/assets/icons/pwa/icon-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Oferta Educativa",
+      "short_name": "Carreras",
+      "description": "Explorar ingenierías y planes de estudio",
+      "url": "/carreras",
+      "icons": [
+        {
+          "src": "/assets/icons/pwa/icon-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Identidad UPC",
+      "short_name": "Identidad",
+      "description": "Historia y modelo educativo de la UPC",
+      "url": "/identidad",
+      "icons": [
+        {
+          "src": "/assets/icons/pwa/icon-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

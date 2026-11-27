@@ -1,0 +1,91 @@
+---
+const careers = [
+    {
+        title: "Ingeniería en Tecnologías de la Información",
+        category: "Ingeniería",
+        duration: "3 años 4 meses",
+        badge: "Alta Demanda",
+        description: "Desarrollo de software, ciberseguridad, infraestructura en la nube y arquitectura de sistemas modernos."
+    },
+    {
+        title: "Ingeniería en Mecatrónica",
+        category: "Ingeniería",
+        duration: "3 años 4 meses",
+        badge: "Tecnología Avanzada",
+        description: "Automatización industrial, robótica, sistemas embebidos y control de procesos inteligentes."
+    },
+    {
+        title: "Ingeniería Financiera",
+        category: "Licenciatura / Ingeniería",
+        duration: "3 años 4 meses",
+        badge: "Estrategia y Negocios",
+        description: "Modelado financiero, análisis de riesgos, mercados bursátiles y tecnología aplicada a las finanzas."
+    },
+    {
+        title: "Ingeniería en Terapia Física",
+        category: "Salud y Tecnología",
+        duration: "3 años 4 meses",
+        badge: "Especializada",
+        description: "Rehabilitación integral, biomecánica y aplicación de tecnologías avanzadas para la salud humana."
+    },
+    {
+        title: "Licenciatura en Administración y Gestión",
+        category: "Negocios",
+        duration: "3 años 4 meses",
+        badge: "Innovación Empresarial",
+        description: "Dirección estratégica de organizaciones, emprendimiento tecnológico y gestión de proyectos globales."
+    }
+];
+---
+
+<section id="carreras" class="py-12 sm:py-20 bg-slate-100/60 border-y border-slate-200/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-16">
+            <span class="text-upc-primary font-bold text-[11px] sm:text-xs uppercase tracking-widest bg-upc-primary/10 px-3 py-1 rounded-full inline-block">
+                Oferta Educativa
+            </span>
+            <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 mt-2.5 sm:mt-3 mb-3 sm:mb-4 tracking-tight">
+                Carreras diseñadas para el futuro
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                Programas académicos enfocados en el desarrollo tecnológico, científico y directivo que demanda el sector profesional actual.
+            </p>
+        </div>
+
+        <!-- Grid de Carreras -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            {careers.map((career) => (
+                <div class="bg-white rounded-2xl p-5 sm:p-7 shadow-xs hover:shadow-xl transition-all duration-300 border border-slate-200/80 flex flex-col justify-between group hover:-translate-y-1">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3 sm:mb-4 flex-wrap">
+                            <span class="text-[11px] sm:text-xs font-semibold text-upc-primary bg-red-50 px-2.5 py-1 rounded-md">
+                                {career.category}
+                            </span>
+                            <span class="text-[11px] sm:text-xs font-bold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-md">
+                                {career.badge}
+                            </span>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-900 mb-2 sm:mb-3 group-hover:text-upc-primary transition-colors leading-snug">
+                            {career.title}
+                        </h3>
+                        <p class="text-slate-600 text-xs sm:text-sm leading-relaxed mb-5 sm:mb-6">
+                            {career.description}
+                        </p>
+                    </div>
+                    
+                    <div class="pt-3.5 sm:pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-slate-500">
+                        <span class="inline-flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span>{career.duration}</span>
+                        </span>
+                        <a href="/carreras" class="text-upc-primary group-hover:translate-x-1 transition-transform flex items-center gap-1 font-bold">
+                            <span>Ver detalle</span> →
+                        </a>
+                    </div>
+                </div>
+            ))}
+        </div>
+    </div>
+</section>

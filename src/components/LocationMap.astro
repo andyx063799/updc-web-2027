@@ -1,0 +1,202 @@
+---
+const lat = 17.810174406339627;
+const lng = -92.9246205702195;
+const googleMapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
+---
+
+<section id="ubicacion" class="py-12 sm:py-20 bg-slate-50 border-t border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+        <!-- Encabezado de la sección -->
+        <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
+            <span class="text-upc-primary font-bold text-[11px] sm:text-xs uppercase tracking-widest bg-upc-primary/10 px-3 py-1 rounded-full inline-block">
+                Ubicación del Campus
+            </span>
+            <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 mt-3 mb-3 tracking-tight">
+                Visita nuestra universidad
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                Explora nuestra ubicación en el mapa interactivo y traza tu ruta hacia el campus.
+            </p>
+        </div>
+
+        <!-- Contenedor principal: Mapa + Tarjeta informativa -->
+        <div class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-8 shadow-xl border border-slate-200/80 grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch">
+            
+            <!-- Tarjeta de información del campus -->
+            <div class="order-2 lg:order-1 flex flex-col justify-between bg-slate-50 rounded-xl sm:rounded-2xl p-5 sm:p-6 border border-slate-200/70 space-y-6">
+                <div class="space-y-4">
+                    <div class="flex items-start gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-upc-primary/10 flex items-center justify-center shrink-0 mt-0.5">
+                            <svg class="w-4 h-4 text-upc-primary" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-bold text-slate-900">Dirección</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mt-0.5">
+                                Carretera Villahermosa - Teapa Km. 22.5, Tumbulushal, C.P. 86290, Centro, Tabasco.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-upc-primary/10 flex items-center justify-center shrink-0 mt-0.5">
+                            <svg class="w-4 h-4 text-upc-primary" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-bold text-slate-900">Teléfono de Contacto</h3>
+                            <a href="tel:9933125893" class="text-xs sm:text-sm text-upc-primary font-semibold hover:underline mt-0.5 inline-block">
+                                993 312 5893 (Ext. 223)
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-upc-primary/10 flex items-center justify-center shrink-0 mt-0.5">
+                            <svg class="w-4 h-4 text-upc-primary" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-bold text-slate-900">Horario de Atención</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+                                Lunes a Viernes: 8:00 - 16:00 hrs
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botones de acción -->
+                <div class="pt-4 border-t border-slate-200/80 flex flex-col gap-2.5">
+                    <a 
+                        href={googleMapsUrl} 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        class="w-full bg-upc-primary hover:bg-upc-dark text-white font-bold text-xs sm:text-sm py-3 px-4 rounded-xl shadow-md transition-all active:scale-95 flex items-center justify-center gap-2"
+                    >
+                        <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503 3.498l4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 00-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0z" />
+                        </svg>
+                        <span>Cómo llegar en Google Maps</span>
+                    </a>
+                    <button 
+                        type="button"
+                        id="recenter-map-btn"
+                        class="w-full bg-white hover:bg-slate-100 text-slate-700 font-semibold text-xs py-2.5 px-4 rounded-xl border border-slate-200 transition-all active:scale-95 flex items-center justify-center gap-2"
+                    >
+                        <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                        </svg>
+                        <span>Centrar mapa en la UPC</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Contenedor del Mapa Interactivo (isolate evita que los controles de Leaflet traspasen el navbar) -->
+            <div class="order-1 lg:order-2 lg:col-span-2 relative isolate rounded-xl sm:rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 h-[320px] sm:h-[400px] lg:h-[440px]">
+                <div 
+                    id="upc-leaflet-map" 
+                    class="w-full h-full z-0"
+                    data-lat={lat}
+                    data-lng={lng}
+                    data-maps-url={googleMapsUrl}
+                    aria-label="Mapa interactivo de la Universidad Politécnica del Centro"
+                ></div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<style is:global>
+    /* Ajuste visual de popups y marcador personalizado en Leaflet */
+    .upc-map-pin {
+        background: transparent;
+        border: none;
+    }
+    .leaflet-popup-content-wrapper {
+        border-radius: 0.75rem;
+        box-shadow: 0 10px 25px -5px rgb(0 0 0 / 0.15);
+    }
+    .leaflet-popup-content {
+        margin: 0.75rem 1rem;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+</style>
+
+<script>
+    import L from 'leaflet';
+    import 'leaflet/dist/leaflet.css';
+
+    function initCampusMap() {
+        const mapEl = document.getElementById('upc-leaflet-map');
+        const recenterBtn = document.getElementById('recenter-map-btn');
+        if (!mapEl) return;
+
+        // Evitar doble inicialización
+        if (mapEl.dataset.initialized === 'true') return;
+        mapEl.dataset.initialized = 'true';
+
+        const lat = parseFloat(mapEl.dataset.lat || '17.810174406339627');
+        const lng = parseFloat(mapEl.dataset.lng || '-92.9246205702195');
+        const mapsUrl = mapEl.dataset.mapsUrl || '#';
+
+        const map = L.map(mapEl, {
+            center: [lat, lng],
+            zoom: 15,
+            scrollWheelZoom: false,
+        });
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors',
+            maxZoom: 19,
+        }).addTo(map);
+
+        // Marcador vectorial SVG institucional (sin dependencias de rutas de imágenes)
+        const customIcon = L.divIcon({
+            className: 'upc-map-pin',
+            html: `
+                <div style="position: relative; width: 38px; height: 46px; display: flex; align-items: center; justify-content: center;">
+                    <svg viewBox="0 0 24 24" style="width: 38px; height: 46px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.35));" fill="#821122" stroke="#ffffff" stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
+                        <circle cx="12" cy="9" r="2.75" fill="#ffffff" stroke="none" />
+                    </svg>
+                </div>
+            `,
+            iconSize: [38, 46],
+            iconAnchor: [19, 44],
+            popupAnchor: [0, -40],
+        });
+
+        const marker = L.marker([lat, lng], { icon: customIcon }).addTo(map);
+
+        marker.bindPopup(`
+            <div style="min-width: 190px;">
+                <p style="font-weight: 800; font-size: 13px; color: #0f172a; margin: 0 0 4px 0;">
+                    Universidad Politécnica del Centro
+                </p>
+                <p style="font-size: 11px; color: #475569; margin: 0 0 8px 0; line-height: 1.4;">
+                    Carretera Villahermosa - Teapa Km. 22.5, Tumbulushal
+                </p>
+                <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" style="display: inline-block; font-size: 11px; font-weight: 700; color: #821122; text-decoration: none;">
+                    Abrir ruta en Google Maps &rarr;
+                </a>
+            </div>
+        `).openPopup();
+
+        recenterBtn?.addEventListener('click', () => {
+            map.flyTo([lat, lng], 15, { duration: 0.8 });
+            marker.openPopup();
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initCampusMap);
+    } else {
+        initCampusMap();
+    }
+</script>

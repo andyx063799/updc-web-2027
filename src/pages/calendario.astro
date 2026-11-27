@@ -1,0 +1,196 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+const calendarImageUrl = "https://updc.edu.mx/wp-content/uploads/2026/07/Captura-de-pantalla-2026-07-31-110854-798x1024.png";
+---
+
+<Layout title="Calendario Escolar 2026-2027 | Universidad Politécnica del Centro">
+    <Navbar />
+
+    <!-- Cabecera de la página -->
+    <header class="bg-slate-900 text-white py-12 sm:py-16 px-4 sm:px-6 text-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-upc-primary/20 mix-blend-multiply"></div>
+        <div class="relative z-10 max-w-3xl mx-auto">
+            <span class="bg-upc-primary text-white text-[11px] sm:text-xs font-bold px-3 py-1 rounded-md uppercase tracking-wider mb-2.5 sm:mb-3 inline-block shadow-sm">
+                Ciclo Académico Oficial
+            </span>
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight mb-2.5 sm:mb-3">
+                Calendario Escolar 2026-2027
+            </h1>
+            <p class="text-slate-300 text-xs sm:text-sm md:text-base leading-relaxed max-w-2xl mx-auto">
+                Consulta las fechas clave, periodos cuatrimestrales, suspensiones oficiales y semanas de trámites escolares.
+            </p>
+        </div>
+    </header>
+
+    <!-- Contenedor Principal del Calendario -->
+    <main class="py-10 sm:py-16 px-4 sm:px-8 max-w-5xl mx-auto w-full">
+        <div class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-8 md:p-10 shadow-xl border border-slate-200/80">
+        
+            <!-- Barra superior con título y botón de descarga -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 mb-6 sm:mb-8 pb-5 sm:pb-6 border-b border-slate-100">
+                <div class="text-left">
+                    <h2 class="text-base sm:text-lg font-bold text-slate-900">Calendario Oficial UPC</h2>
+                    <p class="text-xs text-slate-500">Aprobado por la dirección académica y servicios escolares.</p>
+                </div>
+                
+                <!-- Botón de descarga adaptado a móvil -->
+                <div class="flex flex-col sm:flex-row gap-2.5">
+                    <button 
+                        type="button"
+                        id="open-lightbox-btn"
+                        class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold py-2.5 px-4 rounded-xl transition-all flex items-center justify-center gap-2 active:scale-95"
+                    >
+                        <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607zM10.5 7.5v6m3-3h-6" />
+                        </svg>
+                        <span>Ver en Pantalla Completa</span>
+                    </button>
+                    <a 
+                        href={calendarImageUrl} 
+                        download="Calendario-UPC-2026-2027.png"
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        class="bg-upc-primary hover:bg-upc-dark text-white text-xs font-bold py-2.5 px-4 rounded-xl shadow-md transition-all flex items-center justify-center gap-2 active:scale-95 shrink-0"
+                    >
+                        <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                        </svg>
+                        <span>Descargar Calendario</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Contenedor de la imagen con aviso de toque para móviles -->
+            <div class="space-y-3">
+                <div 
+                    id="calendar-img-trigger"
+                    class="relative rounded-xl sm:rounded-2xl overflow-hidden bg-slate-50 border border-slate-200/70 p-2 sm:p-6 shadow-inner flex justify-center group cursor-zoom-in"
+                    title="Toca para ampliar el calendario"
+                >
+                    <img 
+                        src={calendarImageUrl} 
+                        alt="Calendario Escolar UPC 2026-2027" 
+                        class="w-full max-w-2xl h-auto object-contain rounded-lg sm:rounded-xl shadow-md group-hover:scale-[1.01] transition-transform duration-300"
+                        loading="eager"
+                    />
+                    
+                    <!-- Overlay indicador en hover/touch -->
+                    <div class="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
+                        <span class="bg-black/75 text-white text-xs font-medium px-3.5 py-1.5 rounded-full backdrop-blur-xs flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607zM10.5 7.5v6m3-3h-6" />
+                            </svg>
+                            <span>Toca para ampliar</span>
+                        </span>
+                    </div>
+                </div>
+
+                <p class="text-[11px] sm:text-xs text-slate-500 text-center flex items-center justify-center gap-1.5">
+                    <svg class="w-3.5 h-3.5 shrink-0 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+                    </svg>
+                    <span>En dispositivos móviles, puedes tocar la imagen o usar el botón para ver los detalles con claridad.</span>
+                </p>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Modal Lightbox para visualización óptima en teléfonos -->
+    <div 
+        id="calendar-lightbox" 
+        class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300 flex flex-col p-4 sm:p-6"
+        aria-hidden="true"
+        role="dialog"
+        aria-label="Vista ampliada del Calendario Escolar"
+    >
+        <!-- Barra de control del visor -->
+        <div class="flex items-center justify-between text-white pb-3 shrink-0">
+            <span class="text-xs sm:text-sm font-semibold truncate">Calendario Escolar UPC 2026-2027</span>
+            <div class="flex items-center gap-2">
+                <a 
+                    href={calendarImageUrl} 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="bg-white/20 hover:bg-white/30 text-white text-xs px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1"
+                >
+                    <span>Abrir original</span>
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+                    </svg>
+                </a>
+                <button 
+                    type="button" 
+                    id="close-lightbox-btn"
+                    class="p-2 rounded-lg bg-white/20 hover:bg-white/30 text-white transition-colors flex items-center justify-center"
+                    aria-label="Cerrar visor"
+                >
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Contenedor scrolleable/zoomable de la imagen ampliada -->
+        <div class="flex-1 overflow-auto flex items-center justify-center p-2">
+            <img 
+                src={calendarImageUrl} 
+                alt="Calendario Escolar UPC 2026-2027 Ampliado" 
+                class="max-w-full max-h-full object-contain rounded-lg shadow-2xl"
+            />
+        </div>
+    </div>
+
+    <Footer />
+</Layout>
+
+<script>
+    function setupCalendarLightbox() {
+        const trigger = document.getElementById('calendar-img-trigger');
+        const openBtn = document.getElementById('open-lightbox-btn');
+        const lightbox = document.getElementById('calendar-lightbox');
+        const closeBtn = document.getElementById('close-lightbox-btn');
+
+        if (!lightbox) return;
+
+        function openModal() {
+            lightbox?.classList.remove('opacity-0', 'pointer-events-none');
+            lightbox?.classList.add('opacity-100', 'pointer-events-auto');
+            lightbox?.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('menu-open');
+        }
+
+        function closeModal() {
+            lightbox?.classList.remove('opacity-100', 'pointer-events-auto');
+            lightbox?.classList.add('opacity-0', 'pointer-events-none');
+            lightbox?.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('menu-open');
+        }
+
+        trigger?.addEventListener('click', openModal);
+        openBtn?.addEventListener('click', openModal);
+        closeBtn?.addEventListener('click', closeModal);
+
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                closeModal();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && lightbox.getAttribute('aria-hidden') === 'false') {
+                closeModal();
+            }
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', setupCalendarLightbox);
+    } else {
+        setupCalendarLightbox();
+    }
+</script>
