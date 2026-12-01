@@ -2,73 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
-
-// Lista completa con las ingenierías oficiales de la UPC, imágenes y datos correspondientes
-const careers = [
-    {
-        title: "Ingeniería en Tecnologías de la Información e Innovación Digital",
-        category: "Ingeniería",
-        duration: "3 años 4 meses",
-        badge: "Alta Demanda",
-        image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=800&auto=format&fit=crop",
-        description: "Desarrollo de software, ciberseguridad, infraestructura en la nube y arquitectura de sistemas modernos.",
-        pdfLink: "#"
-    },
-    {
-        title: "Ingeniería en Mecatrónica",
-        category: "Ingeniería",
-        duration: "3 años 4 meses",
-        badge: "Tecnología Avanzada",
-        image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=800&auto=format&fit=crop",
-        description: "Automatización industrial, robótica, sistemas embebidos y control de procesos inteligentes.",
-        pdfLink: "#"
-    },
-    {
-        title: "Ingeniería en Animación y Efectos Visuales",
-        category: "Multimedia",
-        duration: "3 años 4 meses",
-        badge: "Creatividad Digital",
-        image: "https://images.unsplash.com/photo-1626544827763-d516dce335e2?q=80&w=800&auto=format&fit=crop",
-        description: "Creación de entornos 3D, modelado, animación digital, renderizado y efectos visuales para la industria del entretenimiento y simulaciones.",
-        pdfLink: "#"
-    },
-    {
-        title: "Ingeniería en Biotecnología",
-        category: "Ciencia y Salud",
-        duration: "3 años 4 meses",
-        badge: "Innovación Científica",
-        image: "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?q=80&w=800&auto=format&fit=crop",
-        description: "Aplicación de la tecnología en procesos biológicos, ingeniería genética, bioprocesos y desarrollo sustentable.",
-        pdfLink: "#"
-    },
-    {
-        title: "Ingeniería en Sistemas Electrónicos",
-        category: "Ingeniería",
-        duration: "3 años 4 meses",
-        badge: "Diseño Hardware",
-        image: "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=800&auto=format&fit=crop",
-        description: "Diseño de circuitos integrados, sistemas de telecomunicaciones, instrumentación virtual y microelectrónica.",
-        pdfLink: "#"
-    },
-    {
-        title: "Ingeniería Mecánica Automotriz",
-        category: "Ingeniería",
-        duration: "3 años 4 meses",
-        badge: "Industria y Motor",
-        image: "https://st.mextudia.com/wp-content/uploads/2019/06/donde-estudiar-ingenieria-mecanica-automotriz.jpg",
-        description: "Diseño, diagnóstico y optimización de sistemas automotrices, trenes motrices y tecnologías de combustión y eléctricas.",
-        pdfLink: "#"
-    },
-    {
-        title: "Ingeniería Petrolera",
-        category: "Energía",
-        duration: "3 años 4 meses",
-        badge: "Sector Energético",
-        image: "https://www.cursosycarreras.com.mx/orientacion/wp-content/uploads/2021/11/ingenieria-petrolera-2-1024x684.jpg",
-        description: "Exploración, perforación, extracción y administración de hidrocarburos bajo estrictos estándares de seguridad y sostenibilidad.",
-        pdfLink: "#"
-    }
-];
+import { careers } from '../data/careers';
 ---
 
 <Layout title="Oferta Educativa y Carreras | Universidad Politécnica del Centro">
@@ -94,10 +28,10 @@ const careers = [
     <main class="py-10 sm:py-16 px-4 sm:px-8 max-w-7xl mx-auto w-full">
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {careers.map((career) => (
-                <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-slate-200/80 flex flex-col justify-between group">
+                <article class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-slate-200/80 flex flex-col justify-between group">
                     
                     <!-- Imagen de la carrera con etiquetas responsivas -->
-                    <div class="relative h-44 sm:h-52 overflow-hidden bg-slate-100">
+                    <a href={`/carreras/${career.slug}`} class="relative h-44 sm:h-52 overflow-hidden bg-slate-100 block">
                         <img 
                             src={career.image} 
                             alt={career.title} 
@@ -115,14 +49,16 @@ const careers = [
                                 {career.badge}
                             </span>
                         </div>
-                    </div>
+                    </a>
 
                     <!-- Contenido de la tarjeta -->
                     <div class="p-5 sm:p-7 flex-1 flex flex-col justify-between">
                         <div>
-                            <h3 class="text-lg sm:text-xl font-bold text-slate-900 mb-2.5 group-hover:text-upc-primary transition-colors leading-snug">
-                                {career.title}
-                            </h3>
+                            <a href={`/carreras/${career.slug}`} class="block">
+                                <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2.5 group-hover:text-upc-primary transition-colors leading-snug">
+                                    {career.title}
+                                </h2>
+                            </a>
                             <p class="text-slate-600 text-xs sm:text-sm leading-relaxed mb-5">
                                 {career.description}
                             </p>
@@ -139,20 +75,20 @@ const careers = [
                                 <span class="text-slate-900 font-bold">{career.duration}</span>
                             </div>
 
-                            <!-- Botón de descarga de plan de estudios -->
+                            <!-- Botón para ver la ficha completa de la carrera y su plan de estudios -->
                             <a 
-                                href={career.pdfLink} 
+                                href={`/carreras/${career.slug}`} 
                                 class="w-full bg-slate-900 hover:bg-upc-primary text-white font-semibold text-xs py-3 px-4 rounded-xl transition-colors flex items-center justify-center gap-2 shadow-xs active:scale-95"
                             >
+                                <span>Explorar Carrera y Plan</span>
                                 <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                                 </svg>
-                                <span>Descargar Plan de Estudios</span>
                             </a>
                         </div>
                     </div>
 
-                </div>
+                </article>
             ))}
         </div>
     </main>

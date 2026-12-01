@@ -2,11 +2,45 @@
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
+import {
+    CALENDAR_CYCLE,
+    CALENDAR_IMAGE_URL,
+    CALENDAR_MONTHS,
+    CALENDAR_EVENTS,
+    EVENT_CATEGORIES,
+} from '../data/calendar';
 
-const calendarImageUrl = "https://updc.edu.mx/wp-content/uploads/2026/07/Captura-de-pantalla-2026-07-31-110854-798x1024.png";
+const calendarPayload = JSON.stringify({
+    months: CALENDAR_MONTHS,
+    events: CALENDAR_EVENTS,
+    categories: EVENT_CATEGORIES,
+});
+
+const filterOptions = [
+    { id: 'all', label: 'Todos' },
+    { id: 'periodos', label: 'Periodos' },
+    { id: 'tramites', label: 'Trámites e Inscripciones' },
+    { id: 'academico', label: 'Académico y Estancias' },
+    { id: 'descanso', label: 'Vacaciones y Suspensiones' },
+];
+
+const legendItems = [
+    EVENT_CATEGORIES['inicio-periodo'],
+    EVENT_CATEGORIES['fin-periodo'],
+    EVENT_CATEGORIES['suspension'],
+    EVENT_CATEGORIES['vacaciones'],
+    EVENT_CATEGORIES['reinscripciones'],
+    EVENT_CATEGORIES['nuevo-ingreso'],
+    EVENT_CATEGORIES['baja-materias'],
+    EVENT_CATEGORIES['evaluacion'],
+    EVENT_CATEGORIES['calificaciones'],
+    EVENT_CATEGORIES['inicio-estancia'],
+    EVENT_CATEGORIES['reporte-estancias'],
+    EVENT_CATEGORIES['induccion'],
+];
 ---
 
-<Layout title="Calendario Escolar 2026-2027 | Universidad Politécnica del Centro">
+<Layout title={`Calendario Escolar ${CALENDAR_CYCLE} | Universidad Politécnica del Centro`}>
     <Navbar />
 
     <!-- Cabecera de la página -->
@@ -16,181 +50,452 @@ const calendarImageUrl = "https://updc.edu.mx/wp-content/uploads/2026/07/Captura
             <span class="bg-upc-primary text-white text-[11px] sm:text-xs font-bold px-3 py-1 rounded-md uppercase tracking-wider mb-2.5 sm:mb-3 inline-block shadow-sm">
                 Ciclo Académico Oficial
             </span>
-            <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight mb-2.5 sm:mb-3">
-                Calendario Escolar 2026-2027
+            <h1 class="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight mb-2.5 sm:mb-3">
+                Calendario Escolar {CALENDAR_CYCLE}
             </h1>
-            <p class="text-slate-300 text-xs sm:text-sm md:text-base leading-relaxed max-w-2xl mx-auto">
-                Consulta las fechas clave, periodos cuatrimestrales, suspensiones oficiales y semanas de trámites escolares.
+            <p class="text-slate-300 text-xs sm:text-sm md:text-base leading-relaxed max-w-2xl mx-auto mb-6">
+                Explora mes a mes las fechas clave, periodos cuatrimestrales, suspensiones oficiales, evaluaciones y trámites escolares.
             </p>
+            <div class="flex justify-center">
+                <a 
+                    href={CALENDAR_IMAGE_URL} 
+                    download={`Calendario-UPC-${CALENDAR_CYCLE}.png`}
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-upc-primary hover:bg-upc-dark text-white text-xs sm:text-sm font-bold py-3 px-6 rounded-xl shadow-lg transition-all active:scale-95"
+                >
+                    <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                    </svg>
+                    <span>Descargar Archivo Digital</span>
+                </a>
+            </div>
         </div>
     </header>
 
-    <!-- Contenedor Principal del Calendario -->
-    <main class="py-10 sm:py-16 px-4 sm:px-8 max-w-5xl mx-auto w-full">
-        <div class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-8 md:p-10 shadow-xl border border-slate-200/80">
-        
-            <!-- Barra superior con título y botón de descarga -->
-            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 mb-6 sm:mb-8 pb-5 sm:pb-6 border-b border-slate-100">
-                <div class="text-left">
-                    <h2 class="text-base sm:text-lg font-bold text-slate-900">Calendario Oficial UPC</h2>
-                    <p class="text-xs text-slate-500">Aprobado por la dirección académica y servicios escolares.</p>
+    <main class="py-10 sm:py-14 px-4 sm:px-8 max-w-7xl mx-auto w-full space-y-10 sm:space-y-14">
+
+        <!-- Sección 1: Calendario Interactivo -->
+        <section aria-label="Calendario interactivo" class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-8 shadow-xl border border-slate-200/80">
+            
+            <!-- Filtros por categoría -->
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-100">
+                <div>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">
+                        Explorador Interactivo
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-500">
+                        Selecciona un mes o filtra por tipo de actividad para consultar detalles.
+                    </p>
                 </div>
-                
-                <!-- Botón de descarga adaptado a móvil -->
-                <div class="flex flex-col sm:flex-row gap-2.5">
-                    <button 
-                        type="button"
-                        id="open-lightbox-btn"
-                        class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold py-2.5 px-4 rounded-xl transition-all flex items-center justify-center gap-2 active:scale-95"
-                    >
-                        <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607zM10.5 7.5v6m3-3h-6" />
-                        </svg>
-                        <span>Ver en Pantalla Completa</span>
-                    </button>
-                    <a 
-                        href={calendarImageUrl} 
-                        download="Calendario-UPC-2026-2027.png"
-                        target="_blank" 
-                        rel="noopener noreferrer"
-                        class="bg-upc-primary hover:bg-upc-dark text-white text-xs font-bold py-2.5 px-4 rounded-xl shadow-md transition-all flex items-center justify-center gap-2 active:scale-95 shrink-0"
-                    >
-                        <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
-                        </svg>
-                        <span>Descargar Calendario</span>
-                    </a>
+
+                <div id="calendar-filters" class="flex flex-wrap gap-2" role="tablist" aria-label="Filtrar eventos por categoría">
+                    {filterOptions.map((opt, idx) => (
+                        <button
+                            type="button"
+                            data-filter={opt.id}
+                            class={`filter-btn text-xs font-semibold px-3 py-1.5 rounded-lg border transition-all active:scale-95 ${
+                                idx === 0
+                                    ? 'bg-slate-900 text-white border-slate-900'
+                                    : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
+                            }`}
+                        >
+                            {opt.label}
+                        </button>
+                    ))}
                 </div>
             </div>
 
-            <!-- Contenedor de la imagen con aviso de toque para móviles -->
-            <div class="space-y-3">
-                <div 
-                    id="calendar-img-trigger"
-                    class="relative rounded-xl sm:rounded-2xl overflow-hidden bg-slate-50 border border-slate-200/70 p-2 sm:p-6 shadow-inner flex justify-center group cursor-zoom-in"
-                    title="Toca para ampliar el calendario"
+            <!-- Selector rápido de meses -->
+            <div class="flex items-center gap-2 mb-6">
+                <button
+                    type="button"
+                    id="prev-month-btn"
+                    class="p-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 transition-colors shrink-0 active:scale-95"
+                    aria-label="Mes anterior"
                 >
-                    <img 
-                        src={calendarImageUrl} 
-                        alt="Calendario Escolar UPC 2026-2027" 
-                        class="w-full max-w-2xl h-auto object-contain rounded-lg sm:rounded-xl shadow-md group-hover:scale-[1.01] transition-transform duration-300"
-                        loading="eager"
-                    />
-                    
-                    <!-- Overlay indicador en hover/touch -->
-                    <div class="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
-                        <span class="bg-black/75 text-white text-xs font-medium px-3.5 py-1.5 rounded-full backdrop-blur-xs flex items-center gap-1.5">
-                            <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607zM10.5 7.5v6m3-3h-6" />
-                            </svg>
-                            <span>Toca para ampliar</span>
-                        </span>
-                    </div>
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                    </svg>
+                </button>
+
+                <div id="month-pills" class="flex items-center gap-1.5 overflow-x-auto py-1 no-scrollbar flex-1">
+                    {CALENDAR_MONTHS.map((m, idx) => (
+                        <button
+                            type="button"
+                            data-month-index={idx}
+                            class={`month-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
+                                idx === 0
+                                    ? 'bg-upc-primary text-white shadow-xs'
+                                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                            }`}
+                        >
+                            {m.shortName}
+                        </button>
+                    ))}
                 </div>
 
-                <p class="text-[11px] sm:text-xs text-slate-500 text-center flex items-center justify-center gap-1.5">
-                    <svg class="w-3.5 h-3.5 shrink-0 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
-                    </svg>
-                    <span>En dispositivos móviles, puedes tocar la imagen o usar el botón para ver los detalles con claridad.</span>
-                </p>
-            </div>
-
-        </div>
-    </main>
-
-    <!-- Modal Lightbox para visualización óptima en teléfonos -->
-    <div 
-        id="calendar-lightbox" 
-        class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300 flex flex-col p-4 sm:p-6"
-        aria-hidden="true"
-        role="dialog"
-        aria-label="Vista ampliada del Calendario Escolar"
-    >
-        <!-- Barra de control del visor -->
-        <div class="flex items-center justify-between text-white pb-3 shrink-0">
-            <span class="text-xs sm:text-sm font-semibold truncate">Calendario Escolar UPC 2026-2027</span>
-            <div class="flex items-center gap-2">
-                <a 
-                    href={calendarImageUrl} 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    class="bg-white/20 hover:bg-white/30 text-white text-xs px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1"
+                <button
+                    type="button"
+                    id="next-month-btn"
+                    class="p-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 transition-colors shrink-0 active:scale-95"
+                    aria-label="Mes siguiente"
                 >
-                    <span>Abrir original</span>
-                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
-                    </svg>
-                </a>
-                <button 
-                    type="button" 
-                    id="close-lightbox-btn"
-                    class="p-2 rounded-lg bg-white/20 hover:bg-white/30 text-white transition-colors flex items-center justify-center"
-                    aria-label="Cerrar visor"
-                >
-                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
                     </svg>
                 </button>
             </div>
-        </div>
 
-        <!-- Contenedor scrolleable/zoomable de la imagen ampliada -->
-        <div class="flex-1 overflow-auto flex items-center justify-center p-2">
-            <img 
-                src={calendarImageUrl} 
-                alt="Calendario Escolar UPC 2026-2027 Ampliado" 
-                class="max-w-full max-h-full object-contain rounded-lg shadow-2xl"
-            />
-        </div>
-    </div>
+            <!-- Grid del Mes + Panel de Eventos -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+                
+                <!-- Cuadrícula Mensual -->
+                <div class="lg:col-span-7 bg-slate-50/80 rounded-2xl p-3.5 sm:p-5 border border-slate-200/70">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 id="active-month-title" class="text-base sm:text-lg font-extrabold text-slate-900">
+                            {CALENDAR_MONTHS[0].name}
+                        </h3>
+                        <span id="month-event-count" class="text-[11px] font-bold bg-white border border-slate-200 text-slate-600 px-2.5 py-1 rounded-lg">
+                            0 eventos
+                        </span>
+                    </div>
+
+                    <!-- Cabecera días de la semana (Lunes a Domingo) -->
+                    <div class="grid grid-cols-7 gap-1 sm:gap-2 text-center text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
+                        <div>Lun</div>
+                        <div>Mar</div>
+                        <div>Mié</div>
+                        <div>Jue</div>
+                        <div>Vie</div>
+                        <div>Sáb</div>
+                        <div>Dom</div>
+                    </div>
+
+                    <!-- Días del mes (renderizados dinámicamente) -->
+                    <div id="calendar-grid" class="grid grid-cols-7 gap-1 sm:gap-2"></div>
+                </div>
+
+                <!-- Lista de Eventos del Mes y Detalle del Día -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div id="selected-day-box" class="hidden bg-upc-primary/5 border border-upc-primary/20 rounded-2xl p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span id="selected-day-label" class="text-xs font-extrabold uppercase tracking-wider text-upc-primary"></span>
+                            <button
+                                type="button"
+                                id="clear-day-btn"
+                                class="text-[11px] font-semibold text-slate-500 hover:text-slate-800"
+                            >
+                                Ver todo el mes
+                            </button>
+                        </div>
+                        <div id="selected-day-events" class="space-y-2"></div>
+                    </div>
+
+                    <div class="bg-slate-50/80 rounded-2xl p-4 sm:p-5 border border-slate-200/70">
+                        <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3">
+                            Actividades del mes
+                        </h4>
+                        <div id="month-events-list" class="space-y-2.5 max-h-[360px] overflow-y-auto pr-1"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Leyenda de Simbología -->
+            <div class="mt-6 pt-5 border-t border-slate-100">
+                <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-3">
+                    Simbología del Calendario
+                </h4>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5">
+                    {legendItems.map((cat) => (
+                        <div class="flex items-center gap-2 text-xs text-slate-600">
+                            <span class={`w-2.5 h-2.5 rounded-full shrink-0 ${cat.dotClass}`}></span>
+                            <span class="truncate">{cat.label}</span>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Datos estáticos serializados para el calendario interactivo -->
+    <script id="calendar-data" type="application/json" set:html={calendarPayload}></script>
 
     <Footer />
 </Layout>
 
+<style>
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+    .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+</style>
+
 <script>
-    function setupCalendarLightbox() {
-        const trigger = document.getElementById('calendar-img-trigger');
-        const openBtn = document.getElementById('open-lightbox-btn');
-        const lightbox = document.getElementById('calendar-lightbox');
-        const closeBtn = document.getElementById('close-lightbox-btn');
+    function setupInteractiveCalendar() {
+        const dataEl = document.getElementById('calendar-data');
+        if (!dataEl) return;
 
-        if (!lightbox) return;
+        const { months, events, categories } = JSON.parse(dataEl.textContent || '{}');
+        if (!months || !events || !categories) return;
 
-        function openModal() {
-            lightbox?.classList.remove('opacity-0', 'pointer-events-none');
-            lightbox?.classList.add('opacity-100', 'pointer-events-auto');
-            lightbox?.setAttribute('aria-hidden', 'false');
-            document.body.classList.add('menu-open');
+        // Intentar iniciar en el mes actual si pertenece al ciclo; si no, iniciar en el primer mes
+        const now = new Date();
+        const currentMonthIdx = months.findIndex(
+            (m: any) => m.year === now.getFullYear() && m.month === now.getMonth() + 1
+        );
+
+        let activeMonthIndex = currentMonthIdx >= 0 ? currentMonthIdx : 0;
+        let activeFilter = 'all';
+        let selectedDate: string | null = null;
+
+        const gridEl = document.getElementById('calendar-grid');
+        const monthTitleEl = document.getElementById('active-month-title');
+        const eventCountEl = document.getElementById('month-event-count');
+        const eventsListEl = document.getElementById('month-events-list');
+        const selectedDayBox = document.getElementById('selected-day-box');
+        const selectedDayLabel = document.getElementById('selected-day-label');
+        const selectedDayEvents = document.getElementById('selected-day-events');
+        const clearDayBtn = document.getElementById('clear-day-btn');
+        const prevBtn = document.getElementById('prev-month-btn');
+        const nextBtn = document.getElementById('next-month-btn');
+        const monthPills = document.querySelectorAll('.month-pill');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+
+        const pad = (n: number) => String(n).padStart(2, '0');
+        const formatISO = (y: number, m: number, d: number) => `${y}-${pad(m)}-${pad(d)}`;
+
+        function formatRange(ev: any) {
+            const [, m1, d1] = ev.startDate.split('-').map(Number);
+            if (!ev.endDate || ev.endDate === ev.startDate) {
+                return `${d1} de ${getMonthShort(m1)}`;
+            }
+            const [, m2, d2] = ev.endDate.split('-').map(Number);
+            if (m1 === m2) {
+                return `${d1} al ${d2} de ${getMonthShort(m1)}`;
+            }
+            return `${d1} ${getMonthShort(m1)} - ${d2} ${getMonthShort(m2)}`;
         }
 
-        function closeModal() {
-            lightbox?.classList.remove('opacity-100', 'pointer-events-auto');
-            lightbox?.classList.add('opacity-0', 'pointer-events-none');
-            lightbox?.setAttribute('aria-hidden', 'true');
-            document.body.classList.remove('menu-open');
+        function getMonthShort(monthNum: number) {
+            const names = ['', 'Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+            return names[monthNum] || '';
         }
 
-        trigger?.addEventListener('click', openModal);
-        openBtn?.addEventListener('click', openModal);
-        closeBtn?.addEventListener('click', closeModal);
+        function getFilteredEvents() {
+            if (activeFilter === 'all') return events;
+            return events.filter((ev: any) => categories[ev.category]?.filterGroup === activeFilter);
+        }
 
-        lightbox.addEventListener('click', (e) => {
-            if (e.target === lightbox) {
-                closeModal();
+        function getEventsForDate(dateStr: string, sourceEvents: any[]) {
+            return sourceEvents.filter((ev: any) => {
+                const end = ev.endDate || ev.startDate;
+                return dateStr >= ev.startDate && dateStr <= end;
+            });
+        }
+
+        function getEventsForMonth(year: number, month: number, sourceEvents: any[]) {
+            const monthStart = formatISO(year, month, 1);
+            const lastDay = new Date(year, month, 0).getDate();
+            const monthEnd = formatISO(year, month, lastDay);
+
+            return sourceEvents.filter((ev: any) => {
+                const end = ev.endDate || ev.startDate;
+                return ev.startDate <= monthEnd && end >= monthStart;
+            });
+        }
+
+        function render() {
+            const m = months[activeMonthIndex];
+            const filtered = getFilteredEvents();
+            const monthEvents = getEventsForMonth(m.year, m.month, filtered);
+
+            if (monthTitleEl) monthTitleEl.textContent = m.name;
+            if (eventCountEl) {
+                eventCountEl.textContent = `${monthEvents.length} ${monthEvents.length === 1 ? 'actividad' : 'actividades'}`;
             }
+
+            // Actualizar estado de botones de mes
+            monthPills.forEach((pill, idx) => {
+                if (idx === activeMonthIndex) {
+                    pill.classList.remove('bg-slate-100', 'text-slate-600', 'hover:bg-slate-200');
+                    pill.classList.add('bg-upc-primary', 'text-white', 'shadow-xs');
+                    pill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                } else {
+                    pill.classList.remove('bg-upc-primary', 'text-white', 'shadow-xs');
+                    pill.classList.add('bg-slate-100', 'text-slate-600', 'hover:bg-slate-200');
+                }
+            });
+
+            // Renderizar cuadrícula de días (Lunes = 0 ... Domingo = 6)
+            if (gridEl) {
+                gridEl.innerHTML = '';
+                const firstDayJS = new Date(m.year, m.month - 1, 1).getDay();
+                const startOffset = (firstDayJS + 6) % 7;
+                const daysInMonth = new Date(m.year, m.month, 0).getDate();
+
+                for (let i = 0; i < startOffset; i++) {
+                    const emptyCell = document.createElement('div');
+                    emptyCell.className = 'h-10 sm:h-12';
+                    gridEl.appendChild(emptyCell);
+                }
+
+                for (let day = 1; day <= daysInMonth; day++) {
+                    const dateStr = formatISO(m.year, m.month, day);
+                    const dayEvents = getEventsForDate(dateStr, filtered);
+                    const isSelected = selectedDate === dateStr;
+
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.dataset.date = dateStr;
+
+                    let baseClasses = 'relative h-10 sm:h-12 rounded-xl text-xs sm:text-sm flex flex-col items-center justify-center transition-all ';
+                    if (dayEvents.length > 0) {
+                        const primaryCat = categories[dayEvents[0].category];
+                        baseClasses += `${primaryCat.cellClass} cursor-pointer hover:scale-105 active:scale-95 `;
+                    } else {
+                        baseClasses += 'bg-white text-slate-700 border border-slate-200/70 hover:bg-slate-100 ';
+                    }
+
+                    if (isSelected) {
+                        baseClasses += 'ring-2 ring-slate-900 ring-offset-2 ';
+                    }
+
+                    btn.className = baseClasses;
+                    btn.textContent = String(day);
+
+                    // Indicador si hay más de un evento el mismo día
+                    if (dayEvents.length > 1) {
+                        const dotWrap = document.createElement('span');
+                        dotWrap.className = 'flex gap-0.5 mt-0.5';
+                        dayEvents.slice(0, 3).forEach((ev: any) => {
+                            const dot = document.createElement('span');
+                            dot.className = `w-1.5 h-1.5 rounded-full ${categories[ev.category].dotClass} ring-1 ring-white`;
+                            dotWrap.appendChild(dot);
+                        });
+                        btn.appendChild(dotWrap);
+                    }
+
+                    btn.addEventListener('click', () => {
+                        selectedDate = selectedDate === dateStr ? null : dateStr;
+                        render();
+                    });
+
+                    gridEl.appendChild(btn);
+                }
+            }
+
+            // Renderizar detalle del día seleccionado
+            if (selectedDayBox && selectedDayLabel && selectedDayEvents) {
+                if (selectedDate) {
+                    const dayEvents = getEventsForDate(selectedDate, filtered);
+                    const [, sm, sd] = selectedDate.split('-').map(Number);
+                    selectedDayLabel.textContent = `${sd} de ${getMonthShort(sm)}`;
+                    selectedDayEvents.innerHTML = '';
+
+                    if (dayEvents.length === 0) {
+                        selectedDayEvents.innerHTML = '<p class="text-xs text-slate-600">Sin actividades registradas para esta fecha.</p>';
+                    } else {
+                        dayEvents.forEach((ev: any) => {
+                            const cat = categories[ev.category];
+                            const item = document.createElement('div');
+                            item.className = 'bg-white rounded-xl p-3 border border-slate-200/80 shadow-2xs';
+                            item.innerHTML = `
+                                <span class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2 py-0.5 rounded-md border ${cat.badgeClass} mb-1">
+                                    <span class="w-1.5 h-1.5 rounded-full ${cat.dotClass}"></span>
+                                    ${cat.label}
+                                </span>
+                                <p class="text-xs sm:text-sm font-bold text-slate-900">${ev.title}</p>
+                            `;
+                            selectedDayEvents.appendChild(item);
+                        });
+                    }
+                    selectedDayBox.classList.remove('hidden');
+                } else {
+                    selectedDayBox.classList.add('hidden');
+                }
+            }
+
+            // Renderizar lista de eventos del mes
+            if (eventsListEl) {
+                eventsListEl.innerHTML = '';
+                if (monthEvents.length === 0) {
+                    eventsListEl.innerHTML = '<p class="text-xs text-slate-500 py-4 text-center">No hay actividades en esta categoría para este mes.</p>';
+                } else {
+                    monthEvents.forEach((ev: any) => {
+                        const cat = categories[ev.category];
+                        const card = document.createElement('button');
+                        card.type = 'button';
+                        card.className = 'w-full text-left bg-white hover:bg-slate-50 rounded-xl p-3 border border-slate-200/80 transition-all flex items-start gap-3 active:scale-[0.99]';
+                        card.innerHTML = `
+                            <span class="w-2.5 h-2.5 rounded-full ${cat.dotClass} shrink-0 mt-1.5"></span>
+                            <div class="min-w-0 flex-1">
+                                <span class="text-[11px] font-bold text-slate-500 block">${formatRange(ev)}</span>
+                                <span class="text-xs sm:text-sm font-bold text-slate-900 block leading-snug">${ev.title}</span>
+                            </div>
+                        `;
+                        card.addEventListener('click', () => {
+                            selectedDate = ev.startDate;
+                            render();
+                        });
+                        eventsListEl.appendChild(card);
+                    });
+                }
+            }
+        }
+
+        monthPills.forEach((pill, idx) => {
+            pill.addEventListener('click', () => {
+                activeMonthIndex = idx;
+                selectedDate = null;
+                render();
+            });
         });
 
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && lightbox.getAttribute('aria-hidden') === 'false') {
-                closeModal();
-            }
+        prevBtn?.addEventListener('click', () => {
+            activeMonthIndex = (activeMonthIndex - 1 + months.length) % months.length;
+            selectedDate = null;
+            render();
         });
+
+        nextBtn?.addEventListener('click', () => {
+            activeMonthIndex = (activeMonthIndex + 1) % months.length;
+            selectedDate = null;
+            render();
+        });
+
+        filterBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                activeFilter = (btn as HTMLElement).dataset.filter || 'all';
+                selectedDate = null;
+
+                filterBtns.forEach((b) => {
+                    if (b === btn) {
+                        b.classList.remove('bg-slate-50', 'text-slate-600', 'border-slate-200', 'hover:bg-slate-100');
+                        b.classList.add('bg-slate-900', 'text-white', 'border-slate-900');
+                    } else {
+                        b.classList.remove('bg-slate-900', 'text-white', 'border-slate-900');
+                        b.classList.add('bg-slate-50', 'text-slate-600', 'border-slate-200', 'hover:bg-slate-100');
+                    }
+                });
+                render();
+            });
+        });
+
+        clearDayBtn?.addEventListener('click', () => {
+            selectedDate = null;
+            render();
+        });
+
+        render();
     }
 
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', setupCalendarLightbox);
+        document.addEventListener('DOMContentLoaded', setupInteractiveCalendar);
     } else {
-        setupCalendarLightbox();
+        setupInteractiveCalendar();
     }
 </script>

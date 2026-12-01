@@ -2,22 +2,22 @@
 // Arreglo de plataformas institucionales para accesos rápidos
 const platforms = [
     {
-        title: "SIUPC ESTUDIANTES",
-        description: "Consulta de calificaciones, horarios, kárdex y trámites escolares en línea.",
+        title: "SIUPC Estudiantes",
+        subtitle: "Calificaciones, horarios y kárdex",
         icon: "/assets/icons/student.svg", 
         link: "http://200.94.123.67/Modulos/Seguridad/Vistas/Login.aspx",
         bgClass: "bg-slate-900 hover:bg-slate-800 text-white"
     },
     {
-        title: "SIUPC ADMINISTRATIVOS",
-        description: "Gestión interna, control escolar, recursos humanos y planeación institucional.",
+        title: "SIUPC Administrativos",
+        subtitle: "Gestión interna y control escolar",
         icon: "/assets/icons/admin.svg", 
         link: "http://200.94.123.68/Modulos/Seguridad/Vistas/Login.aspx",
         bgClass: "bg-upc-primary hover:bg-upc-dark text-white"
     },
     {
-        title: "MOODLE",
-        description: "Plataforma oficial de aprendizaje virtual, aulas y entrega de actividades.",
+        title: "Moodle UPC",
+        subtitle: "Aulas virtuales y actividades",
         icon: "/assets/icons/moodle.svg", 
         link: "http://200.94.123.70/",
         bgClass: "bg-upc-accent hover:opacity-95 text-white"
@@ -25,18 +25,18 @@ const platforms = [
 ];
 ---
 
-<section class="relative z-20 max-w-7xl mx-auto px-4 sm:px-8 py-8 sm:py-12">
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+<section aria-label="Accesos rápidos a plataformas" class="relative z-20 max-w-7xl mx-auto px-4 sm:px-8 py-6 sm:py-10">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-5">
         {platforms.map((item) => (
             <a 
                 href={item.link} 
                 target="_blank" 
                 rel="noopener noreferrer"
-                class={`${item.bgClass} p-5 sm:p-7 rounded-2xl shadow-xl transition-all duration-300 hover:-translate-y-1 active:scale-[0.98] flex flex-col justify-between group border border-white/10`}
+                class={`${item.bgClass} px-5 py-4 sm:px-6 sm:py-5 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.98] flex items-center justify-between gap-4 group border border-white/10`}
             >
-                <div>
-                    <!-- Contenedor del ícono SVG adaptado a pantallas táctiles -->
-                    <div class="w-11 h-11 sm:w-12 sm:h-12 mb-3.5 sm:mb-4 flex items-center justify-center bg-white/10 rounded-xl backdrop-blur-md p-2.5 group-hover:scale-105 transition-transform">
+                <div class="flex items-center gap-4 min-w-0">
+                    <!-- Ícono circular compacto -->
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center bg-white/15 rounded-full backdrop-blur-md p-2.5 shrink-0 group-hover:scale-105 transition-transform">
                         <img 
                             src={item.icon} 
                             alt={item.title} 
@@ -44,24 +44,21 @@ const platforms = [
                         />
                     </div>
 
-                    <h3 class="text-base sm:text-lg font-bold tracking-tight mb-2 flex items-center justify-between">
-                        <span>{item.title}</span>
-                        <span class="text-base opacity-75 group-hover:translate-x-1.5 transition-transform">→</span>
-                    </h3>
-                    <p class="text-xs sm:text-sm opacity-90 leading-relaxed font-normal">
-                        {item.description}
-                    </p>
+                    <!-- Texto uniforme en 2 líneas -->
+                    <div class="min-w-0">
+                        <h3 class="text-base sm:text-[17px] font-bold tracking-tight truncate">
+                            {item.title}
+                        </h3>
+                        <p class="text-xs sm:text-[13px] opacity-85 truncate mt-0.5">
+                            {item.subtitle}
+                        </p>
+                    </div>
                 </div>
-                
-                <div class="mt-5 sm:mt-6 pt-3.5 sm:pt-4 border-t border-white/15 text-[11px] sm:text-xs font-semibold uppercase tracking-wider flex items-center justify-between opacity-90">
-                    <span>Acceder al sistema</span>
-                    <span class="text-xs opacity-70 sm:hidden inline-flex items-center gap-1">
-                        <span>Entrar</span>
-                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
-                        </svg>
-                    </span>
-                </div>
+
+                <!-- Flecha SVG -->
+                <svg class="w-5 h-5 opacity-75 shrink-0 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
             </a>
         ))}
     </div>
