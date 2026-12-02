@@ -145,14 +145,14 @@ const isCurrent = (href: string) => {
     <!-- Overlay de Fondo para Menú Móvil -->
     <div 
         id="mobile-backdrop" 
-        class="absolute top-full inset-x-0 h-dvh bg-black/40 backdrop-blur-xs opacity-0 pointer-events-none transition-opacity duration-300 lg:hidden z-40"
+        class="absolute top-full inset-x-0 h-dvh bg-black/40 backdrop-blur-xs opacity-0 pointer-events-none transition-opacity duration-300 lg:hidden z-40 touch-none"
         aria-hidden="true"
     ></div>
 
     <!-- Menú Desplegable Móvil -->
     <div 
         id="mobile-menu" 
-        class="absolute top-full inset-x-0 bg-white border-b border-slate-200/90 shadow-2xl transition-all duration-300 transform -translate-y-4 opacity-0 pointer-events-none lg:hidden z-50 max-h-[calc(100dvh-5rem)] overflow-y-auto"
+        class="absolute top-full inset-x-0 bg-white border-b border-slate-200/90 shadow-2xl transition-all duration-300 transform -translate-y-4 opacity-0 pointer-events-none lg:hidden z-50 max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain touch-pan-y"
         aria-hidden="true"
     >
         <div class="px-5 py-6 space-y-6">
@@ -280,6 +280,7 @@ const isCurrent = (href: string) => {
             menu?.classList.remove('-translate-y-4', 'opacity-0', 'pointer-events-none');
             menu?.classList.add('translate-y-0', 'opacity-100', 'pointer-events-auto');
 
+            document.documentElement.classList.add('menu-open');
             document.body.classList.add('menu-open');
         }
 
@@ -301,6 +302,7 @@ const isCurrent = (href: string) => {
             menu?.classList.remove('translate-y-0', 'opacity-100', 'pointer-events-auto');
             menu?.classList.add('-translate-y-4', 'opacity-0', 'pointer-events-none');
 
+            document.documentElement.classList.remove('menu-open');
             document.body.classList.remove('menu-open');
         }
 
@@ -317,11 +319,37 @@ const isCurrent = (href: string) => {
             if (isOpen) closeMenu();
         });
 
-        // Cerrar menú al hacer clic en cualquier enlace
+        // Cerrar menú al hacer clic en cualquier enlace y manejar anclas de la misma página
         navLinks.forEach((link) => {
-            link.addEventListener('click', () => {
+            link.addEventListener('click', (e) => {
+                const anchor = link as HTMLAnchorElement;
+                const url = new URL(anchor.href, window.location.origin);
+                const isSamePageHash =
+                    url.pathname === window.location.pathname && url.hash.length > 1;
+
+                if (isSamePageHash) {
+                    const target = document.querySelector(url.hash);
+                    if (target) {
+                        e.preventDefault();
+                        if (isOpen) closeMenu();
+                        requestAnimationFrame(() => {
+                            target.scrollIntoView({ behavior: 'smooth' });
+                            history.replaceState(null, '', url.hash);
+                        });
+                        return;
+                    }
+                }
+
                 if (isOpen) closeMenu();
             });
+        });
+
+        window.addEventListener('hashchange', () => {
+            if (isOpen) closeMenu();
+        });
+
+        window.addEventListener('pageshow', () => {
+            closeMenu();
         });
 
         // Cerrar menú al presionar la tecla Escape

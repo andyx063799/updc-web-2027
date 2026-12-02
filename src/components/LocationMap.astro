@@ -106,6 +106,13 @@ const googleMapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${lat}
                     data-maps-url={googleMapsUrl}
                     aria-label="Mapa interactivo de la Universidad Politécnica del Centro"
                 ></div>
+                <button
+                    type="button"
+                    id="toggle-map-drag-btn"
+                    class="sm:hidden absolute bottom-3 left-3 z-[500] bg-white/95 backdrop-blur-xs text-slate-800 border border-slate-300 shadow-md text-[11px] font-bold px-3 py-1.5 rounded-lg active:scale-95 transition-all"
+                >
+                    Mover mapa
+                </button>
             </div>
 
         </div>
@@ -149,7 +156,27 @@ const googleMapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${lat}
             center: [lat, lng],
             zoom: 15,
             scrollWheelZoom: false,
+            dragging: !L.Browser.mobile,
         });
+
+        const toggleDragBtn = document.getElementById('toggle-map-drag-btn');
+        if (toggleDragBtn) {
+            let dragEnabled = !L.Browser.mobile;
+            toggleDragBtn.addEventListener('click', () => {
+                dragEnabled = !dragEnabled;
+                if (dragEnabled) {
+                    map.dragging.enable();
+                    toggleDragBtn.textContent = 'Bloquear mapa';
+                    toggleDragBtn.classList.add('bg-upc-primary', 'text-white', 'border-upc-primary');
+                    toggleDragBtn.classList.remove('bg-white/95', 'text-slate-800', 'border-slate-300');
+                } else {
+                    map.dragging.disable();
+                    toggleDragBtn.textContent = 'Mover mapa';
+                    toggleDragBtn.classList.remove('bg-upc-primary', 'text-white', 'border-upc-primary');
+                    toggleDragBtn.classList.add('bg-white/95', 'text-slate-800', 'border-slate-300');
+                }
+            });
+        }
 
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
             attribution: '&copy; OpenStreetMap contributors',

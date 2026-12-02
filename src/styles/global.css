@@ -11,18 +11,15 @@
         scroll-behavior: smooth;
         -webkit-text-size-adjust: 100%;
         text-size-adjust: 100%;
-        overflow-x: clip;
     }
 
     body {
         overflow-x: clip;
         -webkit-tap-highlight-color: transparent;
-        touch-action: manipulation;
     }
 }
 
 /* Bloqueo de scroll cuando el menú móvil está abierto */
 body.menu-open {
     overflow: hidden !important;
-    touch-action: none;
 }
